@@ -1,0 +1,17 @@
+<launch>
+  <!-- Assumes robot_state_publisher + robot_description already running -->
+
+  <!-- Load filter params into this node's private namespace -->
+  <rosparam file="$(find z1_filter)/config/z1_robot_body_filter.yaml"
+            command="load"
+            ns="cloud_robot_body_filter" />
+
+  <node pkg="z1_filter"
+        type="cloud_robot_body_filter_node"
+        name="cloud_robot_body_filter"
+        output="screen">
+    <param name="input_topic"  value="/lidar_points"/>
+    <param name="output_topic" value="/lidar_points_filtered"/>
+    <param name="filter_chain_ns" value="cloud_filter_chain"/>
+  </node>
+</launch>

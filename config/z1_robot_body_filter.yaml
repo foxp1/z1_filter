@@ -1,0 +1,31 @@
+cloud_filter_chain:
+  - name: robot_body
+    # This is the plugin type for PointCloud2
+    # (from robot_body_filter examples) :contentReference[oaicite:0]{index=0}
+    type: "robot_body_filter/RobotBodyFilterPointCloud2"
+    params:
+      frames:
+        # change to your actual base frame if different
+        fixed: "link00k"
+        # MUST match header.frame_id of /lidar_points
+        sensor: "link00"
+        filtering: "link00"
+        output: "link00"
+
+      body_model:
+        # parameter name that already holds your URDF
+        robot_description: "robot_description"
+        inflation:
+            scale: 1.0
+            padding: 0.1
+
+      filter:
+        do_clipping: false
+        do_contains_test: true
+        do_shadow_test: false
+        keep_clouds_organized: false
+
+      sensor:
+        point_by_point: false
+        min_distance: 0.05
+        max_distance: 10.0
